@@ -1,0 +1,195 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[9.5pt, a4paper]{article}
+
+% ── Packages ─────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=0.5in, right=0.5in, top=0.32in, bottom=0.30in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{array}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}  % ATS FIX: keeps 'workflow','file','first' etc. as plain text when parsed
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Geetansh Agrawal - Senior Software Engineer},
+  pdfauthor={Geetansh Agrawal},
+  pdfsubject={Resume},
+  pdfkeywords={Java, Spring Boot, Microservices, Kafka, React, Redux, AWS, Docker, PostgreSQL, System Design}
+}
+\pagestyle{empty}
+\raggedbottom
+
+% ── Colors ───────────────────────────────────────────────────
+\definecolor{namecolor}{HTML}{0F172A}
+\definecolor{sectioncolor}{HTML}{1E3A5F}
+\definecolor{rulecolor}{HTML}{0a3dab}
+\definecolor{titlecolor}{HTML}{1E3A5F}
+\definecolor{rolecolor}{HTML}{374151}
+\definecolor{metacolor}{HTML}{202226}
+\definecolor{linkcolor}{HTML}{0a3dab}
+\definecolor{bodycolor}{HTML}{1F2937}
+\definecolor{skillkey}{HTML}{0F172A}
+\definecolor{skillval}{HTML}{374151}
+\definecolor{accentbullet}{HTML}{0a3dab}
+
+% ── Font ─────────────────────────────────────────────────────
+\renewcommand{\familydefault}{\sfdefault}
+
+
+% ── TODO marker ──────────────────────────────────────────────
+% Renders BRIGHT RED so you cannot ship it by accident.
+% Replace every \todo{...} with a real number/detail before exporting.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{#1}}}
+
+% ── Tilde that survives PDF text extraction (ATS-safe) ───────
+\newcommand{\approxsym}{\raisebox{-0.15ex}{\texttildelow}}
+
+% ── Section format ───────────────────────────────────────────
+\titleformat{\section}
+  {\fontsize{9.2pt}{11pt}\bfseries\scshape\color{sectioncolor}}
+  {}{0em}{}
+  [\vspace{0.5pt}{\color{rulecolor}\hrule height 0.7pt}\vspace{2pt}]
+\titlespacing{\section}{0pt}{6pt}{2pt}
+
+% ── List ─────────────────────────────────────────────────────
+\setlist[itemize]{
+  label={\color{accentbullet}\textbullet},
+  leftmargin=1.35em,
+  topsep=0.5pt,
+  itemsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% ── Entry macros ─────────────────────────────────────────────
+\newcommand{\entry}[4]{%
+  \vspace{3pt}%
+  \noindent
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    {\small\textbf{\color{titlecolor}#1}} & {\small\color{metacolor}#2}\\[-1pt]
+    {\small\textsc{\color{rolecolor}#3}} & {\small\color{metacolor}#4}\\
+  \end{tabular*}%
+  \vspace{-1pt}%
+}
+
+\newcommand{\project}[3]{%
+  \vspace{3pt}%
+  \noindent
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    {\small\textbf{\color{titlecolor}#1}} & {\small\color{linkcolor}\href{https://#2}{#2}}\\[-1pt]
+    {\small\textsc{\color{metacolor}#3}} & \\
+  \end{tabular*}%
+  \vspace{-1pt}%
+}
+
+\newcommand{\ritem}[1]{\item{\small\color{bodycolor}#1}}
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Header ──────────────────────────────────────────────────
+% ATS FIX: link text is now the full URL, not a bare handle. Parsers strip
+% the FontAwesome glyphs, so "linkedin.com/..." is what actually survives.
+\begin{center}
+  {\fontsize{24pt}{26pt}\selectfont\textbf{\color{namecolor}Geetansh Agrawal}}\\[4pt]
+  {\small\color{metacolor}
+    \faPhone\ \href{tel:+919479394820}{+91 94793 94820}
+    \enspace\textbar\enspace
+    \faEnvelope\ \href{mailto:geetansh810@gmail.com}{geetansh810@gmail.com}
+  }\\[2pt]
+  {\small\color{metacolor}
+    \faLinkedin\ \href{https://linkedin.com/in/geetansh810}{linkedin.com/in/geetansh810}
+    \enspace\textbar\enspace
+    \faGithub\ \href{https://github.com/geetansh810}{github.com/geetansh810}
+    \enspace\textbar\enspace
+    \faCode\ \href{https://leetcode.com/u/geetansh810}{leetcode.com/u/geetansh810}
+  }
+\end{center}
+\vspace{2pt}
+
+% ── Summary ─────────────────────────────────────────────────
+{\small\color{bodycolor}
+Senior Software Engineer, 3+ years across distributed systems and event-driven microservices in \textbf{Java/Spring Boot}, \textbf{React}, \textbf{Kafka}, and \textbf{AWS}. Scaled an assessment platform to \textbf{1M+ daily transactions}, cut query latency \textbf{\approxsym{}40\%}, and lifted throughput \textbf{35\%} by re-architecting a monolith into domain-driven services.
+}
+\vspace{-2pt}
+
+% ── Experience ──────────────────────────────────────────────
+\section{Experience}
+
+\entry{AgilePoint}{Bengaluru, India}{Senior Software Engineer}{Apr 2026 -- Present}
+\vspace{-4pt}
+\begin{itemize}
+  \ritem{Delivered a feature for the \textbf{AgilePoint Outlook add-in}, extending workflow actions directly into the email client so users can trigger and act on business processes without leaving Outlook.}
+  \ritem{Built a \textbf{ServiceNow connector} enabling AgilePoint widgets to authenticate against and exchange data with ServiceNow, allowing no-code workflows to read and act on ITSM records natively.}
+  \ritem{Integrated \textbf{n8n workflow executions} with AgilePoint widgets, surfacing live execution state and results in the UI and letting users launch n8n automations from within the platform.}
+\end{itemize}
+
+\vspace{4pt}
+
+\entry{Tata Consultancy Services (TCS) -- TCS iON Digital Assessment Platform}{Mumbai, India}{Product Engineer}{Aug 2023 -- Apr 2026}
+\vspace{-4pt}
+\begin{itemize}
+  \ritem{Spearheaded \textbf{platform scalability to 1M+ daily assessment transactions} by decomposing the monolithic evaluation engine into \textbf{domain-driven microservices} with clear service boundaries and idempotent \textbf{REST} interfaces.}
+  \ritem{Accelerated \textbf{throughput by 35\%} by migrating core evaluation flows to a \textbf{distributed event-driven architecture} on \textbf{Kafka} and \textbf{RabbitMQ}, using async queues, consumer groups, and dead-letter recovery.}
+  \ritem{Reduced \textbf{database query latency \approxsym{}40\%} across \textbf{millions of candidate records} by rebalancing workloads over \textbf{MySQL}/\textbf{MongoDB}, tuning composite indexes, adding read/write separation and \textbf{Redis} hot-cache layers.}
+  \ritem{Enabled \textbf{zero-downtime rolling deployments} on \textbf{AWS EC2} by adopting immutable \textbf{Docker} builds, standardizing environment parity, and automating \textbf{CI/CD} pipelines.}
+  \ritem{Reduced \textbf{API response time by 25\%} by eliminating \textbf{N+1 query} patterns in core modules and returning projection \textbf{DTOs} instead of serializing full \textbf{JPA} entities, and hardened operational security with \textbf{RSA/AES encrypted logging} and automated key rotation.}
+\end{itemize}
+
+% ── Technical Skills ────────────────────────────────────────
+\section{Technical Skills}
+\vspace{1pt}
+{\small\setlength{\extrarowheight}{-4pt}%
+\begin{tabular}{@{} >{\bfseries\color{skillkey}}p{3.4cm} @{\hspace{6pt}} >{\color{skillval}}p{13.5cm} @{}}
+  Languages            & Java, TypeScript, JavaScript, SQL \\
+  Backend              & Spring Boot, Node.js, Microservices, REST APIs, JUnit, Mockito \\
+  Frontend             & React, Next.js, Redux, React Hooks, HTML/CSS \\
+  Distributed Systems  & Kafka, RabbitMQ, Redis, Event-Driven Architecture, Caching \\
+  Data \& Cloud        & PostgreSQL, MySQL, MongoDB, AWS (EC2, S3), Docker, CI/CD, Git, Linux \\
+  Practices            & System Design, Design Patterns, Data Structures \& Algorithms, Agile/Scrum \\
+\end{tabular}%
+}
+
+% ── Projects ────────────────────────────────────────────────
+\section{Projects}
+
+\project{Architect.io -- AI-Powered System Design Platform}{designmysystem.netlify.app}{React, TypeScript, React Flow, Google Gemini 2.5 Flash}
+\vspace{-4pt}
+\begin{itemize}
+  \ritem{Built an \textbf{AI-powered system design platform} on \textbf{Google Gemini 2.5 Flash} that converts natural-language requirements into interactive architecture diagrams, collapsing first-draft design work from hours into a single prompt.}
+  \ritem{Engineered a visual canvas on \textbf{React Flow} supporting drag-and-drop modeling, component mapping, and real-time design updates.}
+  \ritem{Designed a reusable node-based architecture with custom components, dynamic edge relationships, and scalable diagram rendering.}
+\end{itemize}
+
+\project{ByteBox -- Cloud File Storage Platform}{gbytebox.vercel.app}{Next.js, Node.js, MongoDB, Telegram Bot API, AWS}
+\vspace{-4pt}
+\begin{itemize}
+  \ritem{Built a cloud file storage platform serving \textbf{100+ users}, repurposing the \textbf{Telegram Bot API} as a persistent storage layer to cut infrastructure cost by \textbf{\approxsym{}90\%}.}
+  \ritem{Designed a hierarchical folder system on \textbf{tree-based data structures} for efficient file organization, traversal, and navigation.}
+  \ritem{Implemented a Telegram-first upload/download workflow with chunked transfers, differentiating it from conventional cloud file managers.}
+\end{itemize}
+
+% ── Achievements ────────────────────────────────────────────
+\section{Achievements}
+\begin{itemize}
+  \ritem{\textbf{2nd Place --- GreenDeck Hackathon} (2022): engineered a \textbf{real-time visitor analytics system} on an \textbf{event-driven streaming architecture}.}
+  \ritem{\textbf{Lead App Developer --- Google Developer Student Club (GDSC)} (2022--2023): ran \textbf{5+ hands-on bootcamps} and mentored \textbf{100+ students} in full-stack development.}
+\end{itemize}
+
+% ── Education ───────────────────────────────────────────────
+\section{Education}
+\vspace{2pt}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  {\small\textsc{\color{rolecolor}B.Tech --- Computer Science \& Engineering \enspace}} & {\small\color{metacolor}CGPA: 8.20}\\
+  {\small\textbf{\color{titlecolor}University Institute of Technology, RGPV}} & {\small\color{metacolor}May 2019 -- Jun 2023}
+\end{tabular*}
+
+\end{document}
